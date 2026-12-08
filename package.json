@@ -1,0 +1,40 @@
+{
+  "name": "@kilantis/sienna",
+  "private": true,
+  "version": "0.3.0",
+  "type": "module",
+  "description": "Shared presentation components and styles for the ordos and ordos-board interfaces.",
+  "license": "Apache-2.0",
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles": "./src/styles/index.css",
+    "./styles/legacy": "./src/styles/legacy-tokens.css",
+    "./styles/tokens": "./src/styles/tokens.css"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "ladle": "ladle serve",
+    "ladle:build": "ladle build"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@ladle/react": "^5.1.1",
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.5",
+    "@vitejs/plugin-react": "6.1.0",
+    "jsdom": "^29.1.1",
+    "playwright-core": "^1.63.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "typescript": "7.0.2",
+    "vite": "8.2.4",
+    "vitest": "4.1.12"
+  }
+}

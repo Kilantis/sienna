@@ -1,0 +1,19 @@
+node_modules/
+dist/
+build/
+tmp/
+__pycache__/
+*.py[cod]
+
+# Kept in the internal repository.
+/lab
+/NEXT_SESSION.md
+/audit
+/decisions
+/proposals
+/quality
+/manifest.json
+/scope.md
+/patterns
+/rules
+/product-overrides
