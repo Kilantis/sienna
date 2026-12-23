@@ -8,7 +8,7 @@ Sienna provides the shared React components and styles used by
 
 ## Explore
 
-Use Node.js 22 (22.13 or newer) and npm. From this repository's root:
+Use Node.js 26 and npm. From this repository's root:
 
 ```sh
 npm ci
