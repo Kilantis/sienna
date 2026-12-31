@@ -9,12 +9,12 @@ API clients or application state. Keep demonstrations outside public exports.
 
 Use native elements where they satisfy the behavior. Prefer a small number of
 composable controls over a schema-driven form or table framework. Only introduce
-an abstraction when there is a concrete consumer. Reuse existing components when they meet the required behavior; keep demo-only
-components outside public exports.
+an abstraction when there is a concrete consumer. Reuse existing components when they meet
+the required behavior.
 
 Table sorting is controlled by `sort` and `onSortChange`, with sortable columns
-identified by server field names. Pagination accepts server cursors or explicit
-previous/next availability, not an array it slices. FilterTags emits constraints
+identified by server field names. For cursor pagination, pass
+`hasPrevious` and `hasNext` and keep the cursors in the application. FilterTags emits constraints
 and never exposes an `applyFilters` helper in the production library.
 
 Native links and existing forms may use the shared `ds-button` and `ds-field`
@@ -29,7 +29,7 @@ application endpoint or query capability.
 
 ## Entry points
 
-These paths are relative to a consuming product, which fetches Sienna into
+These paths are relative to a consuming product, which keeps a copy of Sienna in
 `design-system/`. In this repository, the same files live directly under `src/`.
 
 | Import | Contents |
@@ -108,7 +108,6 @@ Pass the supported `fields`, current `tags` and `onChange`; the application
 translates the constraints into its own server query. Tags render inside
 `SearchField`, the property menu beside it. Enter applies a typed constraint.
 
-
 `Table` and `RowList` render the page they are given. They never sort, filter or
 slice: sort, page, filters and selection are the caller's state.
 
@@ -153,7 +152,7 @@ slice: sort, page, filters and selection are the caller's state.
 ```
 
 With a cursor endpoint, leave `page` and `total` out: the component then shows
-the returned row count and Previous/Next, and invents nothing.
+the returned row count and Previous/Next controls.
 
 `FilterBar` holds the search field, the controls that build a query and the
 active constraints. `FilterMenu` walks property then value and hands back a
@@ -179,7 +178,9 @@ one is passed — pass none unless the server aggregated it.
   control on mobile; the application bar remains visible. `beforeClose(reason)` guards Escape, the backdrop and the
   close button alike; return `false` to keep it open and ask the question.
   `dirty` shows the unsaved marker, `busy` marks a save in flight, `dialogRef`
-  exposes the element. Router blocking stays in the application's adapter.
+  exposes the element. Calling `dialogRef.current.close()` directly bypasses
+  the guard. Check for unsaved changes before doing so. Starting a save
+  cancels pending close requests. Handle navigation in the application.
 - `Preview` — non-modal panel that pushes the list, with a resizable divider
   (pointer drag, arrow keys, Home/End). Pass `fullPage` to render the
   application's own link, or `onOpenFullPage` as a fallback; pass `onPrevious`

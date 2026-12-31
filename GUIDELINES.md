@@ -35,8 +35,7 @@ the same components and color roles.
 
 Light mode uses slightly warm backgrounds. Dark mode uses near-black backgrounds
 with a very subtle tint. The sidebar is slightly darker than the center; cards
-stand out only slightly. Large midnight-blue or saturated brown backgrounds were
-tried and rejected.
+stand out only slightly.
 
 ### Semantic palette
 
@@ -186,27 +185,23 @@ interaction accents have different roles.
 
 ## Opening, closing and returning
 
-The behaviors and icons below are validated. Margins and mobile variants marked
-as proposals are not.
-
 | Action / context | Result |
 | --- | --- |
 | Linked title or View icon, when a detail page exists | Full detail page with its own URL, which can be opened directly and reloaded. |
 | Row or card background on a sufficiently wide desktop | Side preview; a second click may close it. Provide a keyboard equivalent without intercepting the row's links and actions. |
 | Short detail fully viewable in the preview | The detail page may not exist. Do not show View or a title linked to a page that does not exist. |
 | Close the preview | Preserve the list, filters and selection; return focus to the row, or to the trigger if it is still visible. |
-| Return from a detail page | Restore the source collection and its context. In the revalidated detail, back navigation sits next to the title. |
+| Return from a detail page | Restore the source collection and its context. Place back navigation next to the detail title. |
 | Create / edit a simple object | Wider contextual panel when space allows; adapt the mobile version without losing the draft. |
 | Create / edit a complex object | Dedicated page. |
 
 The preview and its vertical divider fill the full available height of the
 center, even when their content is short. The divider adjusts the width with the
 pointer and the keyboard; its bounds keep the list usable. The width adapts again
-to the available space. This rule does not promote the prototypes' numeric values
-to tokens.
+to the available space.
 
-**Revalidated icons:** a crisp SVG cross, without frame or background, to close;
-an arrow pointing up and to the right for View. The title is also linked when a
+Use an SVG cross without a frame or background for Close and an arrow pointing
+up and to the right for View. The title is also linked when a
 detail page exists. View navigates: it does not resize the panel or merely open
 the preview. Give each icon command an accessible name and a focus/hover hint.
 A page has back navigation; a panel closes. Protect unsaved input whichever way
@@ -387,7 +382,7 @@ in each application.
 
 - Opening details preserves the source page, filters and sort order. Back navigation and breadcrumbs use that same destination. From Overview: Overview → run → job. From Runs: Runs → run → job. A direct visit without context returns to the canonical collection. Reloading preserves this context.
 - The search field and filter button expose the same properties and values. Include free-text properties, not only option lists. Do not use a native suggestion-list arrow for a search field.
-- Place search, filters and display options in the same strip, vertically centered with equal top/bottom margins. Applied filters remain visible as tags in the field; the two trailing buttons give access to properties and values, and to presentation options. Reuse `FilterTags` / `SearchField` and `DisplayMenu` when their contracts cover the need. User feedback welcomes this principle; the details of the new set are not implicitly approved.
+- Place search, filters and display options in the same strip, vertically centered with equal top/bottom margins. Applied filters remain visible as tags in the field; the two trailing buttons give access to properties and values, and to presentation options. Reuse `FilterTags` / `SearchField` and `DisplayMenu` when their contracts cover the need.
 - Display options offer column toggles and segmented density choices. Identity stays visible. Hidden columns remain available in details; do not hide functionality behind an undisplayed field.
 - Headers show only sorting supported by the server. The display menu also exposes sort direction. Search, filtering and sorting precede server-side pagination. For Runs, text searches the run identifier, workflow and item, not logs.
 - By default, a viewing preview shares the list scroll. Conversation views may scroll their thread separately, according to the screen layout. The vertical divider supports pointer and keyboard resizing. Previous/next controls use up/down arrows in the displayed collection order. On narrow screens, open the detail page if it exists; otherwise use the suitable contextual viewing mode, without inventing a destination.
