@@ -1,6 +1,5 @@
-// Interaction check against the built demonstration: drives a real browser
-// through the behaviours jsdom cannot show (layout, pointer resizing, menu
-// placement, responsive navigation) and writes screenshots to tmp/look.
+// Check layout, focus, keyboard resizing and navigation in the built demo.
+// Screenshots go to tmp/look.
 import { spawn } from "node:child_process";
 import { mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -129,7 +128,7 @@ try {
     const menuBox = await menu.boundingBox();
     check(
       "menu sits just under its trigger",
-      menuBox.y - (triggerBox.y + triggerBox.height) <= 4,
+      Math.abs(menuBox.y - triggerBox.y - triggerBox.height - 2) <= 1,
     );
     check(
       "menu stays on screen",
@@ -142,7 +141,21 @@ try {
       await trigger.evaluate((el) => el === document.activeElement),
     );
 
+    await trigger.press("ArrowDown");
+    check(
+      "keyboard focus moves to the first menu item",
+      await menu.getByRole("menuitem").first().evaluate((el) => el === document.activeElement),
+    );
+    await page.keyboard.press("Escape");
+
     await go(page, "Configuration", "Users");
+    await page.getByRole("button", { name: "Display" }).press("Enter");
+    const display = page.getByRole("dialog", { name: "Display" });
+    check(
+      "keyboard focus moves to the first display control",
+      await display.getByRole("button").first().evaluate((el) => el === document.activeElement),
+    );
+    await page.keyboard.press("Escape");
     await page.screenshot({ path: join(shots, "06-users.png"), fullPage: true });
     await page.getByRole("button", { name: /Role/ }).click();
     check(

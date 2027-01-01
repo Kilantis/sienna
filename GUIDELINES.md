@@ -35,8 +35,7 @@ the same components and color roles.
 
 Light mode uses slightly warm backgrounds. Dark mode uses near-black backgrounds
 with a very subtle tint. The sidebar is slightly darker than the center; cards
-stand out only slightly. Large midnight-blue or saturated brown backgrounds were
-tried and rejected.
+stand out only slightly.
 
 ### Semantic palette
 
@@ -104,11 +103,9 @@ but not all rendered states have been audited in a browser.
 | Desktop sidebar | 208 px / 58 px collapsed | Sidebar widths. |
 | Run cards | 7 px radius / 8 px gap | Subtle separation between objects. |
 
-Use 15 / 14 / 13 px for body text, labels and metadata; 16 px for mobile fields.
-Do not shrink text to make a page fit.
-
-Current font: Inter with system font fallbacks. Do not shrink all text to fit
-more columns. Use the spacing defined in `tokens.css`.
+Use Inter when available, with system fonts as fallbacks. Keep text readable
+by hiding secondary columns when space is tight. Use the spacing defined in
+`tokens.css`.
 
 ## Application structure
 
@@ -186,27 +183,23 @@ interaction accents have different roles.
 
 ## Opening, closing and returning
 
-The behaviors and icons below are validated. Margins and mobile variants marked
-as proposals are not.
-
 | Action / context | Result |
 | --- | --- |
 | Linked title or View icon, when a detail page exists | Full detail page with its own URL, which can be opened directly and reloaded. |
 | Row or card background on a sufficiently wide desktop | Side preview; a second click may close it. Provide a keyboard equivalent without intercepting the row's links and actions. |
 | Short detail fully viewable in the preview | The detail page may not exist. Do not show View or a title linked to a page that does not exist. |
 | Close the preview | Preserve the list, filters and selection; return focus to the row, or to the trigger if it is still visible. |
-| Return from a detail page | Restore the source collection and its context. In the revalidated detail, back navigation sits next to the title. |
+| Return from a detail page | Restore the source collection and its context. Place back navigation next to the detail title. |
 | Create / edit a simple object | Wider contextual panel when space allows; adapt the mobile version without losing the draft. |
 | Create / edit a complex object | Dedicated page. |
 
 The preview and its vertical divider fill the full available height of the
 center, even when their content is short. The divider adjusts the width with the
 pointer and the keyboard; its bounds keep the list usable. The width adapts again
-to the available space. This rule does not promote the prototypes' numeric values
-to tokens.
+to the available space.
 
-**Revalidated icons:** a crisp SVG cross, without frame or background, to close;
-an arrow pointing up and to the right for View. The title is also linked when a
+Use an SVG cross without a frame or background for Close and an arrow pointing
+up and to the right for View. The title is also linked when a
 detail page exists. View navigates: it does not resize the panel or merely open
 the preview. Give each icon command an accessible name and a focus/hover hint.
 A page has back navigation; a panel closes. Protect unsaved input whichever way
@@ -219,16 +212,15 @@ mobile, and the exact layout of this bar, remain proposals.
 
 ## Mobile
 
-Current shared-code baseline: mobile navigation below 640 px; secondary columns
-below 900 px; preview considered possible once the center reaches 700 px. These
-thresholds remain to be tested; they are not a global agreement.
+The shared components switch to mobile navigation at 640 px or narrower and
+hide secondary table columns at 900 px or narrower. By default, a preview fits
+when the main content area is at least 700 px wide. Test these thresholds on
+each screen.
 
-When a detail page exists, insufficient width leads to that page. When a preview
-without a dedicated page is enough, do not invent a page for mobile: the proposal
-is a full-screen panel that can be closed and keeps the list and its filters
-behind it. This adaptation remains to be judged; never squeeze a thin right panel onto a phone. An open
-edit keeps its draft when the width changes. Details hidden in a list remain
-available.
+When space is tight, open the detail page if one exists. For items with only a
+preview, the proposed mobile layout uses a full-screen panel that closes back
+to the filtered list. Avoid narrow side panels on phones. Preserve drafts when
+the viewport changes and keep details hidden from the list available elsewhere.
 
 Test the keyboard, long names, many tags, the on-screen keyboard and touch
 targets. Mobile viewport captures do not prove a test on a touch device.
@@ -381,16 +373,16 @@ in each application.
 - A drop zone and upload button use the same file picker component. Choosing a file does not bypass permission checks or protection against concurrent overwrites.
 - Empty collections retain inner spacing. Add buttons have a plus sign and a label. Sort and filter on the server before pagination; do not sort only the current page.
 - Group settings by function, with short headings. Keep useful units, defaults and consequences near the relevant field.
-- The workflow editor uses the full center width below the definitions tabs, with three views without counts: Diagram, Jobs and Triggers. The diagram shows steps in order, one card per step, with jobs before, in parallel and after. **Display** shows or hides the triggers that start a run at each step and what follows it (transitions, then “otherwise → next step”). Cards have no add buttons. A step opens in a side panel, or a page on narrow screens, to edit its name, position, jobs and transitions. A job opens its detail page in the Jobs view. **Add step** sits in the diagram header. YAML replaces the views and shows the entire workflow; invalid YAML remains available for correction and prevents saving.
+- The workflow editor fills the main content area below the definitions tabs. Its three views, Diagram, Jobs and Triggers, have no counts. The diagram shows steps in order, one card per step, with jobs before, in parallel and after. **Display** shows or hides the triggers that start a run at each step and what follows it (transitions, then “otherwise → next step”). Cards have no add buttons. A step opens in a side panel, or a page on narrow screens, to edit its name, position, jobs and transitions. A job opens its detail page in the Jobs view. **Add step** sits in the diagram header. YAML replaces the views and shows the entire workflow; invalid YAML remains available for correction and prevents saving.
 
 ### Collection navigation, search and preview
 
 - Opening details preserves the source page, filters and sort order. Back navigation and breadcrumbs use that same destination. From Overview: Overview → run → job. From Runs: Runs → run → job. A direct visit without context returns to the canonical collection. Reloading preserves this context.
 - The search field and filter button expose the same properties and values. Include free-text properties, not only option lists. Do not use a native suggestion-list arrow for a search field.
-- Place search, filters and display options in the same strip, vertically centered with equal top/bottom margins. Applied filters remain visible as tags in the field; the two trailing buttons give access to properties and values, and to presentation options. Reuse `FilterTags` / `SearchField` and `DisplayMenu` when their contracts cover the need. User feedback welcomes this principle; the details of the new set are not implicitly approved.
+- Place search, filters and display options in the same strip, vertically centered with equal top/bottom margins. Applied filters remain visible as tags in the field; the two trailing buttons give access to properties and values, and to presentation options. Reuse `FilterTags` / `SearchField` and `DisplayMenu` when their contracts cover the need.
 - Display options offer column toggles and segmented density choices. Identity stays visible. Hidden columns remain available in details; do not hide functionality behind an undisplayed field.
 - Headers show only sorting supported by the server. The display menu also exposes sort direction. Search, filtering and sorting precede server-side pagination. For Runs, text searches the run identifier, workflow and item, not logs.
-- By default, a viewing preview shares the list scroll. Conversation views may scroll their thread separately, according to the screen layout. The vertical divider supports pointer and keyboard resizing. Previous/next controls use up/down arrows in the displayed collection order. On narrow screens, open the detail page if it exists; otherwise use the suitable contextual viewing mode, without inventing a destination.
+- By default, the preview and list scroll together. Conversation views may scroll their thread separately, according to the screen layout. The vertical divider supports pointer and keyboard resizing. Previous/next controls use up/down arrows in the displayed collection order. On narrow screens, open the detail page if it exists; otherwise keep the user in the current view and adapt the preview to the available space.
 - In a tagged field, Backspace removes the last tag when input is empty; while text remains, it deletes only text. Keep focus in the field.
 - A search with a single text criterion remains a plain search field: no tag, property menu or filter icon. Enter applies the search; clearing the field removes the criterion. Multiple criteria retain the tagged field.
 
